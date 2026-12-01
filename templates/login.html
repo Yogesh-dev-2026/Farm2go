@@ -1,0 +1,13 @@
+{% extends "base.html" %}{%block content %}
+<h1>Login</h1>
+<h2>Welcome to Farm2Go!</h2>
+<h3>Register</h3>
+<h4>Don't have an account? Register here!</h4>
+<form method="post" class="card">
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <select name="role"><option value="customer">Customer</option><option value="farmer">Farmer</option></select>
+    <button type="submit">Register</button>
+</form>{% endblock %}
+

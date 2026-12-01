@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farm2Go</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+  <a href="/" class="logo">🌾 Farm2Go</a>
+  <div>
+    {% if session.uid %}
+      {% if session.role == 'farmer' %}<a href="/farmer">My Products</a>
+      {% else %}<a href="/cart">Cart</a><a href="/orders">Orders</a>{% endif %}
+      <a href="/logout">Logout ({{ session.name }})</a>
+    {% else %}
+      <a href="/login">Login</a><a href="/register">Register</a>
+    {% endif %}
+  </div>
+</nav>
+<main>
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
+
+
+        

@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS users(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username TEXT (50) NOT NULL UNIQUE,
+    email TEXT (100) NOT NULL UNIQUE,
+    password_hash TEXT (255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    role TEXT (20) NOT NULL CHECK (role IN ('Farmer', 'Customer'))
+);
+CREATE TABLE IF NOT EXISTS products(
+   id INTEGER PRIMARY KEY AUTOINCREMENT,
+   farmer_id INTEGER NOT NULL,
+   name TEXT NOT NULL,
+   price REAL NOT NULL,
+   qty INTEGER NOT NULL,
+   unit TEXT DEFAULT "kg",
+   description TEXT,
+   FOREIGN KEY (farmer_id) REFERENCES users(id) ON DELETE CASCADE 
+);
+CREATE TABLE IF NOT EXISTS orders(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    qty INTEGER NOT NULL,
+    total REAL NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(customer_id) REFERENCES users(id),
+    FOREIGN KEY(product_id) REFERENCES products(id)
+);
+

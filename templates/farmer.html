@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Products</h1>
+<a class="btn btn-primary" href="/farmer/add">+ ADD Product</a>
+<div class="grid">
+    {% for p in items %}
+    <div class="card">
+        <h3>{{ p.name }}</h3>
+        <p>₹{{ p.price }}/{{ p.unit }} . Stock: {{ p.qty }}</p>
+        <p>{{ p.description }}</p>
+        <a class="btn danger" href="/farmer/delete/{{ p.id }}">Delete</a>
+        <a class="btn" href="/farmer/edit/{{ p.id }}">Edit</a>
+    </div>
+{% else %}<p>No products yet.</p>{% endfor %}
+</div>
+{% endblock %}

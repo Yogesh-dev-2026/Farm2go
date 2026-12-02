@@ -55,6 +55,36 @@ def logout():
     session.clear()
     return redirect("/")
 
+@app.route("/farmer")
+@login_required("farmer")
+def farmer():
+    con = get_db()
+    items = con.execute("SELECT * FROM products WHERE farmer_id=?", (session["user_id"],)).fetchall()
+    return render.template("farmer.html", items=items)
+
+@app.route("/farmer/add_product", methods=["GET", "POST"])
+@login_required("farmer")
+def add_product():
+    if request.method == "POST";
+        f=request.form
+        con = get_db()
+        con.execute("INSERT INTO products(farmer_id, name, price, qty, unit, description) VALUES(?,?,?,?,?,?)",
+            (session["user_id"], f["name"], f["price"], f["qty"], f["unit"], f["description"]))
+        con.commit()
+        flash("Product added successfully!", "success")
+        return redirect("/farmer")
+        return render_template("add_product.html") 
+
+@app.route("farmer/delete/<int:pid>")
+@login_required("farmer")
+def delete_product(pid):
+    con = get_db()
+    con.execute("DELETE FROM products WHERE id=? AND  farmer_id=?", (pid, session["user_id"]))
+    con.commit()
+    flash("Prduct deleted successfully!", "success")
+    return redirect("/farmer")
+
+           
 if __name__ == "__main__":
     app.run(debug=True)
     

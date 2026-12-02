@@ -84,6 +84,66 @@ def delete_product(pid):
     flash("Prduct deleted successfully!", "success")
     return redirect("/farmer")
 
+@app.route("/")
+def index():
+    q = request.args.get("q", "")
+    con = get_db()
+    items = con.execute("""SELECT p.*, u.name AS farmer FROM products p
+        JOIN users u ON u.id=p.farmer_id
+        WHERE p.qty>0 AND p.name LIKE ?""", (f"%{q}%",)).fetchall()
+    return render_template("index.html", items=items, q=q)
+
+@app.route("/cart/add/<int:pid>")
+@login_required("customer")
+def cart_add(pid):
+    cart = session.get("cart", {})
+    cart[str(pid)] = cart.get(str(pid), 0) + 1
+    session["cart"] = cart
+    flash("Added to cart")
+    return redirect("/")
+
+@app.route("/cart")
+@login_required("customer")
+def cart():
+    con = get_db()
+    rows, total = [], 0
+    for pid, qty in session.get("cart", {}).items():
+        p = con.execute("SELECT * FROM products WHERE id=?", (pid,)).fetchone()
+        if p:
+            sub = p["price"] * qty
+            total += sub
+            rows.append({"p": p, "qty": qty, "sub": sub})
+    return render_template("cart.html", rows=rows, total=total)
+
+@app.route("/cart/clear")
+@login_required("customer")
+def cart_clear():
+    session.pop("cart", None)
+    return redirect("/cart")
+
+@app.route("/checkout")
+@login_required("customer")
+def checkout():
+    con = get_db()
+    for pid, qty in session.get("cart", {}).items():
+        p = con.execute("SELECT * FROM products WHERE id=?", (pid,)).fetchone()
+        if p and p["qty"] >= qty:
+            con.execute("INSERT INTO orders(customer_id,product_id,qty,total) VALUES(?,?,?,?)",
+                (session["uid"], pid, qty, p["price"] * qty))
+            con.execute("UPDATE products SET qty=qty-? WHERE id=?", (qty, pid))
+    con.commit()
+    session.pop("cart", None)
+    flash("Order placed! 🎉")
+    return redirect("/orders")
+
+@app.route("/orders")
+@login_required("customer")
+def orders():
+    con = get_db()
+    rows = con.execute("""SELECT o.*, p.name FROM orders o
+        JOIN products p ON p.id=o.product_id
+        WHERE o.customer_id=? ORDER BY o.id DESC""", (session["uid"],)).fetchall()
+    return render_template("orders.html", rows=rows)
            
 if __name__ == "__main__":
     app.run(debug=True)

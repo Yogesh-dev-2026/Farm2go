@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2>Your Cart</h2>
+{% for r in rows %}
+   <div class="card row"><span>{{ r.p.name }} x {{ r.qty }}</span><b>₹{{ r.sub }}</b></div>
+{% else %}<p>Cart is empty.</p>{% endfor %}
+{% if rows %}
+   <h3>Total: ₹{{ total }}</h3>
+   <a class="btn" href="/checkout">Place Order</a>
+   <a class="btn danger" href="/cart/clear">Clear</a>
+{% endif %}{% endblock %}

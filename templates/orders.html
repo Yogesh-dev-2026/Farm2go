@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h2>My Orders</h2>
+{% for o in rows %}
+  <div class="card row"><span>{{ o.name }} × {{ o.qty }} <small>({{ o.created }})</small></span><b>₹{{ o.total }}</b></div>
+{% else %}<p>No orders yet.</p>{% endfor %}{% endblock %}

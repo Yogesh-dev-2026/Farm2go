@@ -20,6 +20,7 @@ pip install -r requirements.txt
 python seed.py      # optional sample data
 python app.py
 ```
-Open http://127.0.0.1:5000
+Open the application in your browser:
 
-Test logins after seeding: farmer@test.com / 1234 and customer@test.com / 1234
+http://127.0.0.1:5001
+

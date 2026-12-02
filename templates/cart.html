@@ -1,10 +1,26 @@
 {% extends "base.html" %}{% block content %}
-<h2>Your Cart</h2>
-{% for r in rows %}
-   <div class="card row"><span>{{ r.p.name }} x {{ r.qty }}</span><b>₹{{ r.sub }}</b></div>
-{% else %}<p>Cart is empty.</p>{% endfor %}
+{% from "_macros.html" import emoji %}
+<h1 class="page-title">Your cart</h1>
 {% if rows %}
-   <h3>Total: ₹{{ total }}</h3>
-   <a class="btn" href="/checkout">Place Order</a>
-   <a class="btn danger" href="/cart/clear">Clear</a>
+<div class="two">
+  <div class="panel">
+    {% for r in rows %}
+    <div class="item">
+      <div class="mini t{{ loop.index0 % 4 }}">{{ emoji(r.p.name) }}</div>
+      <div class="grow"><b>{{ r.p.name }}</b><small>₹{{ r.p.price }}/{{ r.p.unit }} × {{ r.qty }}</small></div>
+      <b>₹{{ r.sub }}</b>
+    </div>
+    {% endfor %}
+  </div>
+  <aside class="panel sum">
+    <h3>Order summary</h3>
+    <div class="r"><span>Subtotal</span><span>₹{{ total }}</span></div>
+    <div class="r"><span>Delivery</span><span>Free</span></div>
+    <div class="r total"><span>Total</span><span>₹{{ total }}</span></div>
+    <a class="btn block" href="/checkout" style="margin-top:14px">Place order</a>
+    <a class="btn ghost block" href="/cart/clear" style="margin-top:8px">Clear cart</a>
+  </aside>
+</div>
+{% else %}
+<div class="empty"><b>Your cart is empty</b>Add some fresh produce to get started.<br><a class="btn" href="/" style="margin-top:14px">Browse produce</a></div>
 {% endif %}{% endblock %}

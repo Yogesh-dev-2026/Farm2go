@@ -1,14 +1,35 @@
 {% extends "base.html" %}{% block content %}
-<h2>Fresh from the Farm 🥕</h2>
-<form class="search"><input name="q" value="{{ q}}" placeholder="Search products..."><button>Search</button></form>
+{% from "_macros.html" import emoji %}
+<section class="hero">
+  <div>
+    <h1>Fresh produce, straight from the farmer.</h1>
+    <p>No middlemen. Buy vegetables, fruits and dairy from local farmers at fair prices.</p>
+    <form><input name="q" value="{{ q }}" placeholder="Search tomatoes, milk, eggs..."><button class="btn">Search</button></form>
+  </div>
+  <div class="bubbles"><span>🍅</span><span>🥕</span><span>🥛</span><span>🌽</span><span>🥚</span><span>🍌</span></div>
+</section>
+<div class="chips">
+  {% for c in ['Tomato','Onion','Potato','Milk','Eggs','Banana','Rice'] %}<a href="/?q={{ c }}">{{ c }}</a>{% endfor %}
+  {% if q %}<a href="/">Clear filter</a>{% endif %}
+</div>
+<div class="sec-head"><h2>{% if q %}Results for "{{ q }}"{% else %}Fresh today{% endif %}</h2><span>{{ items|length }} items</span></div>
 <div class="grid">
-    {% for p in items %}
-    <div class="card">
-        <h3>{{ p.name }}</h3>
-        <p>{{ p.description }}</p>
-        <p>₹{{ p.price }}/{{ p.unit }} . Stock: {{ p.qty }}</p>
-        <small>By {{ p.farmer }}</small>
-        {% if session.role == "customer" %}<a class="btn" href="/cart/add/{{ p.id }}">Add to Cart</a>{% endif %}
+{% for p in items %}
+  <article class="pcard">
+    <div class="tile t{{ loop.index0 % 4 }}">{{ emoji(p.name) }}</div>
+    <div class="pbody">
+      <h3>{{ p.name }}</h3>
+      <div class="by"><span class="avatar">{{ p.farmer[0]|upper }}</span>{{ p.farmer }}</div>
+      <p class="desc">{{ p.description }}</p>
+      <div class="pfoot">
+        <div class="price">₹{{ p.price }}<small> /{{ p.unit }}</small></div>
+        <span class="badge {{ 'low' if p.qty <= 5 }}">{{ 'Only ' ~ p.qty ~ ' left' if p.qty <= 5 else p.qty ~ ' in stock' }}</span>
+      </div>
+      {% if session.role == 'customer' %}<a class="btn block" href="/cart/add/{{ p.id }}">Add to cart</a>
+      {% elif not session.uid %}<a class="btn ghost block" href="/login">Login to buy</a>{% endif %}
     </div>
-{% else %}<p>No products found.</p>{% endfor %}</p> 
+  </article>
+{% else %}
+  <div class="empty" style="grid-column:1/-1"><b>No produce found</b>Try another search or check back soon.</div>
+{% endfor %}
 </div>{% endblock %}

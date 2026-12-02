@@ -1,5 +1,17 @@
 {% extends "base.html" %}{% block content %}
-<h2>My Orders</h2>
-{% for o in rows %}
-  <div class="card row"><span>{{ o.name }} × {{ o.qty }} <small>({{ o.created }})</small></span><b>₹{{ o.total }}</b></div>
-{% else %}<p>No orders yet.</p>{% endfor %}{% endblock %}
+{% from "_macros.html" import emoji %}
+<h1 class="page-title">My orders</h1>
+{% if rows %}
+<div class="panel">
+  {% for o in rows %}
+  <div class="item">
+    <div class="mini t{{ loop.index0 % 4 }}">{{ emoji(o.name) }}</div>
+    <div class="grow"><b>{{ o.name }} × {{ o.qty }}</b><small>Order #{{ o.id }} · {{ o.created }}</small></div>
+    <span class="badge">Placed</span>
+    <b>₹{{ o.total }}</b>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><b>No orders yet</b>Your orders will show up here.<br><a class="btn" href="/" style="margin-top:14px">Start shopping</a></div>
+{% endif %}{% endblock %}

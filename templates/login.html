@@ -1,13 +1,10 @@
-{% extends "base.html" %}{%block content %}
-<h1>Login</h1>
-<h2>Welcome to Farm2Go!</h2>
-<h3>Register</h3>
-<h4>Don't have an account? Register here!</h4>
-<form method="post" class="card">
-    <input name="name" placeholder="Name" required>
-    <input name="email" type="email" placeholder="Email" required>
-    <input name="password" type="password" placeholder="Password" required>
-    <select name="role"><option value="customer">Customer</option><option value="farmer">Farmer</option></select>
-    <button type="submit">Register</button>
-</form>{% endblock %}
-
+{% extends "base.html" %}{% block content %}
+<div class="auth">
+  <h1>Welcome back</h1><p class="sub">Log in to order or manage your produce.</p>
+  <form method="post" class="form">
+    <label>Email</label><input name="email" type="email" placeholder="name@example.com" required>
+    <label>Password</label><input name="password" type="password" placeholder="Your password" required>
+    <button class="btn block">Log in</button>
+    <p class="alt">New here? <a href="/register">Create an account</a></p>
+  </form>
+</div>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="auth">
+  <h1>Create your account</h1><p class="sub">Join as a customer or a farmer.</p>
+  <form method="post" class="form">
+    <label>I am a</label>
+    <div class="roles">
+      <label><input type="radio" name="role" value="customer" checked><span>Customer</span></label>
+      <label><input type="radio" name="role" value="farmer"><span>Farmer</span></label>
+    </div>
+    <label>Full name</label><input name="name" placeholder="Your name" required>
+    <label>Email</label><input name="email" type="email" placeholder="name@example.com" required>
+    <label>Password</label><input name="password" type="password" placeholder="Choose a password" required>
+    <button class="btn block">Sign up</button>
+    <p class="alt">Already have an account? <a href="/login">Log in</a></p>
+  </form>
+</div>{% endblock %}

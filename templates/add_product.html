@@ -1,10 +1,16 @@
 {% extends "base.html" %}{% block content %}
-<h2>Add Product</h2>
-<form method="post" class="card">
-    <input name="name" placeholder="product name" required>
-    <input name="price" type="number" step="0.01" placeholder="Price (₹)" required>
-    <input name="qty" type="number" placeholder="Quantity" required>
-    <select name="unit"><option>kg</option><option>dozen</option><option>pieces</option><option>litre</option></select>
-    <textarea name="description" placeholder="Description"></textarea>
-    <button>Save</button>
-</form>{% endblock %}
+<div class="auth" style="max-width:560px">
+  <h1>Add a product</h1><p class="sub">Tell customers what you're selling today.</p>
+  <form method="post" class="form">
+    <label>Product name</label><input name="name" placeholder="Country tomatoes" required>
+    <div class="cols">
+      <div><label>Price (₹)</label><input name="price" type="number" step="0.01" placeholder="40" required></div>
+      <div><label>Quantity</label><input name="qty" type="number" placeholder="25" required></div>
+    </div>
+    <label>Unit</label>
+    <select name="unit"><option>kg</option><option>dozen</option><option>piece</option><option>litre</option></select>
+    <label>Description</label><textarea name="description" placeholder="Fresh, picked this morning."></textarea>
+    <button class="btn block">Save product</button>
+    <p class="alt"><a href="/farmer">Cancel</a></p>
+  </form>
+</div>{% endblock %}

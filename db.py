@@ -13,4 +13,3 @@ def init_db():
         con.executescript(f.read())
     con.commit()
     con.close()
-    

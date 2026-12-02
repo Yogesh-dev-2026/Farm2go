@@ -1,16 +1,25 @@
-{% extends "base.html" %}
-{% block content %}
-<h1>My Products</h1>
-<a class="btn btn-primary" href="/farmer/add">+ ADD Product</a>
-<div class="grid">
-    {% for p in items %}
-    <div class="card">
-        <h3>{{ p.name }}</h3>
-        <p>₹{{ p.price }}/{{ p.unit }} . Stock: {{ p.qty }}</p>
-        <p>{{ p.description }}</p>
-        <a class="btn danger" href="/farmer/delete/{{ p.id }}">Delete</a>
-        <a class="btn" href="/farmer/edit/{{ p.id }}">Edit</a>
-    </div>
-{% else %}<p>No products yet.</p>{% endfor %}
+{% extends "base.html" %}{% block content %}
+{% from "_macros.html" import emoji %}
+{% set ns = namespace(value=0, units=0) %}
+{% for p in items %}{% set ns.value = ns.value + p.price * p.qty %}{% set ns.units = ns.units + p.qty %}{% endfor %}
+<div class="top"><h1 class="page-title">My products</h1><a class="btn" href="/farmer/add">+ Add product</a></div>
+<div class="stats">
+  <div class="stat"><small>Listings</small><b>{{ items|length }}</b></div>
+  <div class="stat"><small>Units in stock</small><b>{{ ns.units }}</b></div>
+  <div class="stat"><small>Stock value</small><b>₹{{ ns.value|round|int }}</b></div>
 </div>
-{% endblock %}
+{% if items %}
+<div class="panel">
+  {% for p in items %}
+  <div class="item">
+    <div class="mini t{{ loop.index0 % 4 }}">{{ emoji(p.name) }}</div>
+    <div class="grow"><b>{{ p.name }}</b><small>{{ p.description }}</small></div>
+    <span class="badge {{ 'low' if p.qty <= 5 }}">{{ p.qty }} {{ p.unit }}</span>
+    <b>₹{{ p.price }}/{{ p.unit }}</b>
+    <a class="btn danger sm" href="/farmer/delete/{{ p.id }}" onclick="return confirm('Delete this product?')">Delete</a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><b>Start your first listing</b>Add a product and customers can order it right away.<br><a class="btn" href="/farmer/add" style="margin-top:14px">Add product</a></div>
+{% endif %}{% endblock %}

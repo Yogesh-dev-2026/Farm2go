@@ -3,7 +3,8 @@ CREATE TABLE IF NOT EXISTS users(
   name TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
   password TEXT NOT NULL,
-  role TEXT NOT NULL CHECK(role IN ('farmer','customer'))
+  role TEXT NOT NULL CHECK(role IN ('farmer','customer', 'admin')),
+  active INTEGER NOT NULL DEFAULT 1
 );
 
 CREATE TABLE IF NOT EXISTS products(

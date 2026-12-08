@@ -40,14 +40,13 @@ Click any screenshot to view it in full size.
 ## Admin panel
 
 ### Admin login
-![Admin login](screenshots/admin/login.png)
+![Admin login](screenshots/admin/admin-login.png)
 
 ### Dashboard
-![Admin dashboard](screenshots/admin/dashboard.png)
+![Admin dashboard](screenshots/admin/admin-dashboard.png)
 
 ### Manage users
-![Manage users](screenshots/admin/users.png)
-
+![Manage users](screenshots/admin/admin-users.png)
 ## Tech stack
 Python, Flask, SQLite, Jinja2, HTML, CSS
 

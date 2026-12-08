@@ -37,6 +37,16 @@ Click any screenshot to view it in full size.
 ### 7. Farmer Products Management
 [![Farmer Products](screenshots/farmer-products.png)](screenshots/farmer-products.png)
 
+## Admin panel
+
+### Admin login
+![Admin login](screenshots/admin/login.png)
+
+### Dashboard
+![Admin dashboard](screenshots/admin/dashboard.png)
+
+### Manage users
+![Manage users](screenshots/admin/users.png)
 
 ## Tech stack
 Python, Flask, SQLite, Jinja2, HTML, CSS

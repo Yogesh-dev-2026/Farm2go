@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block content %}
+<div class="top">
+  <h1 class="page-title">Manage users</h1>
+  <a class="btn ghost" href="/admin">Back to dashboard</a>
+</div>
+<div class="chips">
+  <a href="/admin/users" class="{{ 'on' if not role }}">All</a>
+  <a href="/admin/users?role=farmer" class="{{ 'on' if role == 'farmer' }}">Farmers</a>
+  <a href="/admin/users?role=customer" class="{{ 'on' if role == 'customer' }}">Customers</a>
+</div>
+<form class="search-row" method="get">
+  {% if role %}<input type="hidden" name="role" value="{{ role }}">{% endif %}
+  <input name="q" value="{{ q }}" placeholder="Search name or email">
+  <button class="btn">Search</button>
+</form>
+{% if users %}
+<div class="panel">
+  {% for u in users %}
+  <div class="item">
+    <span class="avatar">{{ u.name[0]|upper }}</span>
+    <div class="grow"><b>{{ u.name }}</b><small>{{ u.email }}</small></div>
+    <span class="badge">{{ u.role|capitalize }}</span>
+    <span class="badge {{ '' if u.active else 'low' }}">{{ 'Active' if u.active else 'Blocked' }}</span>
+    <form method="post" action="/admin/users/{{ u.id }}/toggle" class="inline">
+      <button class="btn ghost sm">{{ 'Block' if u.active else 'Unblock' }}</button>
+    </form>
+    <form method="post" action="/admin/users/{{ u.id }}/delete" class="inline" onsubmit="return confirm('Delete this user and their data?')">
+      <button class="btn danger sm">Delete</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><b>No users found</b>Try another search.</div>
+{% endif %}{% endblock %}

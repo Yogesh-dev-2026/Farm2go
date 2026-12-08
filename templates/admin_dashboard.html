@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block content %}
+<div class="top">
+  <h1 class="page-title">Admin dashboard</h1>
+  <a class="btn" href="/admin/users">Manage users</a>
+</div>
+<div class="stats">
+  <div class="stat"><small>Farmers</small><b>{{ farmers }}</b></div>
+  <div class="stat"><small>Customers</small><b>{{ customers }}</b></div>
+  <div class="stat"><small>Products</small><b>{{ products }}</b></div>
+  <div class="stat"><small>Orders</small><b>{{ orders }}</b></div>
+  <div class="stat"><small>Revenue</small><b>₹{{ revenue|round|int }}</b></div>
+</div>
+<div class="sec-head"><h2>Recent orders</h2></div>
+{% if recent %}
+<div class="panel">
+  {% for o in recent %}
+  <div class="item">
+    <div class="grow"><b>{{ o.product }} × {{ o.qty }}</b><small>by {{ o.customer }} · {{ o.created }}</small></div>
+    <b>₹{{ o.total }}</b>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><b>No orders yet</b>Orders will show up here.</div>
+{% endif %}{% endblock %}

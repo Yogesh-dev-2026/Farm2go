@@ -676,3 +676,31 @@ footer .wrap {
         flex-wrap: wrap;
     }
 }
+
+/* ---------- admin ---------- */
+.chips a.on {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--forest);
+}
+
+.inline {
+    display: inline;
+    margin: 0;
+}
+
+.search-row {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0 18px;
+    max-width: 460px;
+}
+
+.search-row input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cfd8cd;
+    border-radius: 10px;
+    font: inherit;
+    min-width: 0;
+}

@@ -47,6 +47,22 @@ Click any screenshot to view it in full size.
 
 ### Manage users
 ![Manage users](screenshots/admin/admin-users.png)
+
+## AI Chatbot
+
+Ask about products, the cheapest prices, and how to order or sell. It only answers Farm2Go questions and refuses anything else.
+
+### Chat button on the home page
+![Chatbot on the home page](screenshots/chatbot/homepage.png)
+
+### Cheapest products
+![Cheapest products](screenshots/chatbot/cheapest.png)
+
+### AI answer
+![AI answer](screenshots/chatbot/ai-answer.png)
+
+### Stays on topic
+![Refusal](screenshots/chatbot/refusal.png)
 ## Tech stack
 Python, Flask, SQLite, Jinja2, HTML, CSS
 

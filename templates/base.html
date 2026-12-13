@@ -13,8 +13,8 @@
   <a href="/" class="brand"><i>🌱</i>Farm2Go</a>
   <nav class="links">
     {% if session.uid %}
-    {% if session.role == 'admin' %}<a href="/admin">Dashboard</a><a href="/admin/users">Users</a>
-    {% elif session.role == 'farmer' %}<a href="/farmer">My products</a>
+      {% if session.role == 'admin' %}<a href="/admin">Dashboard</a><a href="/admin/users">Users</a>
+      {% elif session.role == 'farmer' %}<a href="/farmer">My products</a>
       {% else %}<a href="/">Shop</a><a href="/cart">Cart{% if session.cart %} ({{ session.cart|length }}){% endif %}</a><a href="/orders">Orders</a>{% endif %}
       <span class="chip"><span class="avatar">{{ session.name[0]|upper }}</span>{{ session.name }}</span>
       <a href="/logout">Logout</a>
@@ -28,5 +28,6 @@
   {% block content %}{% endblock %}
 </div></main>
 <footer><div class="wrap"><span>Farm2Go · Fresh produce, straight from the farmer.</span><span>Made with Flask</span></div></footer>
+{% if session.role != 'admin' %}{% include "_chat.html" %}{% endif %}
 </body>
 </html>

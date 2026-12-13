@@ -1,0 +1,70 @@
+<button id="chat-fab" class="chat-fab" aria-label="Open Farm2Go assistant">💬</button>
+<div id="chat-box" class="chat-box" hidden>
+  <div class="chat-head"><b>Farm2Go assistant</b><button id="chat-x" aria-label="Close chat">×</button></div>
+  <div id="chat-log" class="chat-log"></div>
+  <div class="chat-quick">
+    {% if session.role == 'farmer' %}
+      <button data-q="How do I add a product?">Add a product</button>
+      <button data-q="My products">My stock</button>
+    {% else %}
+      <button data-q="Cheapest products">Cheapest</button>
+      <button data-q="Cheap vegetables under 50">Veggies under ₹50</button>
+      <button data-q="How do I place an order?">How to order</button>
+    {% endif %}
+  </div>
+  <form id="chat-form" class="chat-form" autocomplete="off">
+    <input id="chat-in" maxlength="300" placeholder="Ask about products, prices, orders..." required>
+    <button class="btn sm">Send</button>
+  </form>
+</div>
+<script>
+(function () {
+  const box = document.getElementById('chat-box');
+  const log = document.getElementById('chat-log');
+  const input = document.getElementById('chat-in');
+  const form = document.getElementById('chat-form');
+
+  function add(text, who) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.textContent = text;            // textContent, never innerHTML
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function toggle(show) {
+    box.hidden = !show;
+    if (show) {
+      input.focus();
+      if (!log.children.length) add('Hi! Ask me about Farm2Go products, prices, ordering or selling.', 'bot');
+    }
+  }
+  async function send(text) {
+    add(text, 'me');
+    const wait = add('...', 'bot');
+    try {
+      const r = await fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: text})
+      });
+      const j = await r.json();
+      wait.textContent = j.reply || 'Sorry, something went wrong.';
+    } catch (e) {
+      wait.textContent = 'Sorry, I could not reach the server.';
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+
+  document.getElementById('chat-fab').onclick = () => toggle(box.hidden);
+  document.getElementById('chat-x').onclick = () => toggle(false);
+  document.querySelectorAll('.chat-quick button').forEach(b => b.onclick = () => send(b.dataset.q));
+  form.onsubmit = e => {
+    e.preventDefault();
+    const t = input.value.trim();
+    if (!t) return;
+    input.value = '';
+    send(t);
+  };
+})();
+</script>

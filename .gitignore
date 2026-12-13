@@ -6,3 +6,4 @@ farm2go/
 .env
 .env.sh
 .DS_Stores
+.DS_Store

@@ -48,9 +48,15 @@ Click any screenshot to view it in full size.
 ### Manage users
 ![Manage users](screenshots/admin/admin-users.png)
 
-## AI Chatbot
 
-Ask about products, the cheapest prices, and how to order or sell. It only answers Farm2Go questions and refuses anything else.
+## AI-Powered Shopping Assistant
+
+Farm2Go includes an AI-powered shopping assistant that helps customers:
+
+- Get answers to product-related questions.
+- Find the cheapest available products.
+- Receive relevant responses to shopping queries.
+- Handle unsupported or unrelated questions appropriately.
 
 ### Chat button on the home page
 ![Chatbot on the home page](screenshots/chatbot/homepage.png)

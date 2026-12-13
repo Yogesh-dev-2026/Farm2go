@@ -3,4 +3,6 @@ venv/
 __pycache__/
 *.db
 farm2go/
-.DS_Store
+.env
+.env.sh
+.DS_Stores

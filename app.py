@@ -1,10 +1,18 @@
-from flask import Flask, render_template, request, redirect, session, flash
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()  # reads the .env file, so keys and secrets stay out of git
+
+from flask import Flask, render_template, request, redirect, session, flash, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
+
+import chatbot
 from db import get_db, init_db
 
 app = Flask(__name__)
-app.secret_key = "change-this-secret"
+app.secret_key = os.environ.get("SECRET_KEY") or "dev-only-change-me"
 init_db()
 
 
@@ -111,7 +119,7 @@ def index():
     con = get_db()
     items = con.execute("""SELECT p.*, u.name AS farmer FROM products p
         JOIN users u ON u.id=p.farmer_id
-        WHERE p.qty>0 AND p.name LIKE ?""", (f"%{q}%",)).fetchall()
+        WHERE p.qty>0 AND u.active=1 AND p.name LIKE ?""", (f"%{q}%",)).fetchall()
     return render_template("index.html", items=items, q=q)
 
 
@@ -233,6 +241,14 @@ def admin_delete(uid):
         con.commit()
         flash("User deleted.")
     return redirect("/admin/users")
+
+
+# ---------- CHATBOT ----------
+@app.route("/chat", methods=["POST"])
+def chat():
+    data = request.get_json(silent=True) or {}
+    text = chatbot.reply(str(data.get("message", "")), session, get_db())
+    return jsonify(reply=text)
 
 
 if __name__ == "__main__":
